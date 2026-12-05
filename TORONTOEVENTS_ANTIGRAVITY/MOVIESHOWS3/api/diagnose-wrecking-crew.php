@@ -85,7 +85,7 @@ foreach ($movies as $movie) {
         echo "  Full URL: https://www.youtube.com/watch?v={$movie['youtube_id']}\n";
 
         // Try to fetch YouTube data
-        $apiKey = 'AIzaSyBjZruHqjPi2I5XEkpfoNMO5LY-8pzbvgs';
+        $apiKey = '<REDACTED>';
         $url = "https://www.googleapis.com/youtube/v3/videos?part=snippet&id={$movie['youtube_id']}&key=$apiKey";
 
         $ch = curl_init($url);

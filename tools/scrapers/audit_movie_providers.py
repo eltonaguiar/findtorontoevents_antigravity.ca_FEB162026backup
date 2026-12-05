@@ -115,7 +115,7 @@ PROVIDER_TITLE_PATTERNS = {
     ],
 }
 
-YOUTUBE_API_KEY = 'AIzaSyBjZruHqjPi2I5XEkpfoNMO5LY-8pzbvgs'
+YOUTUBE_API_KEY = '<REDACTED>'
 
 def fetch_movies_from_api():
     """Fetch all movies from the live API."""

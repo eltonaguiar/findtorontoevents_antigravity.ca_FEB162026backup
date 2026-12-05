@@ -11,7 +11,7 @@ header('Content-Type: text/plain; charset=utf-8');
 
 require_once 'db-config.php';
 
-define('YOUTUBE_API_KEY', 'AIzaSyBjZruHqjPi2I5XEkpfoNMO5LY-8pzbvgs'); // YouTube Data API v3
+define('YOUTUBE_API_KEY', '<REDACTED>'); // YouTube Data API v3
 
 // Provider display priority mapping (1-10, not raw IDs)
 function getProviderPriority($providerId) {
