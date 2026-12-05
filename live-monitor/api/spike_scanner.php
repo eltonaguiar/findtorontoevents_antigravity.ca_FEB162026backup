@@ -215,7 +215,7 @@ function _ss_scan_crypto_internal($conn) {
                     'symbol'     => strtoupper($item['CoinInfo']['Name']),
                     'name'       => $item['CoinInfo']['FullName'],
                     'current_price' => isset($raw['PRICE']) ? $raw['PRICE'] : 0,
-                    'total_volume'  => isset($raw['TOTALVOLUME24HTO']) ? $raw['TOTALVOLUME24HTO'] : 0,
+                    'total_volume'  => isset($raw['<REDACTED>']) ? $raw['<REDACTED>'] : 0,
                     'price_change_percentage_1h_in_currency'  => isset($raw['CHANGEPCTHOUR']) ? $raw['CHANGEPCTHOUR'] : 0,
                     'price_change_percentage_24h' => isset($raw['CHANGEPCT24HOUR']) ? $raw['CHANGEPCT24HOUR'] : 0,
                     'market_cap' => isset($raw['MKTCAP']) ? $raw['MKTCAP'] : 0
@@ -402,7 +402,7 @@ function _ss_scan_stocks_internal($conn) {
     }
 
     // Batch: check each ticker via Finnhub quote endpoint
-    $api_key = 'cvstlkhr01qhup0t0j7gcvstlkhr01qhup0t0j80';
+    $api_key = '<REDACTED>';
     $batch_size = 30; // Finnhub rate limit: 30 calls/sec on free tier
     $batch = array_slice($tickers, 0, $batch_size);
 
@@ -554,7 +554,7 @@ function _ss_scan_forex_internal($conn) {
     );
 
     // Try Finnhub forex candles
-    $api_key = 'cvstlkhr01qhup0t0j7gcvstlkhr01qhup0t0j80';
+    $api_key = '<REDACTED>';
 
     foreach ($pairs as $pair) {
         $scanned++;
@@ -849,7 +849,7 @@ function _ss_action_resolve($conn) {
             $data = _ss_fetch_json('https://min-api.cryptocompare.com/data/price?fsym=' . urlencode($clean) . '&tsyms=USD');
             if ($data && isset($data['USD'])) { $current = floatval($data['USD']); }
         } elseif ($class === 'STOCK') {
-            $data = _ss_fetch_json('https://finnhub.io/api/v1/quote?symbol=' . urlencode($pair) . '&token=cvstlkhr01qhup0t0j7gcvstlkhr01qhup0t0j80');
+            $data = _ss_fetch_json('https://finnhub.io/api/v1/quote?symbol=' . urlencode($pair) . '&token=<REDACTED>');
             if ($data && isset($data['c'])) { $current = floatval($data['c']); }
         }
         // Skip forex resolve for now (rate limited)
